@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erimasa Tarot</title>
+<style>
+body {
+  background: #141410;
+  color: #d8bf85;
+  text-align: center;
+  font-family: serif;
+  margin: 0;
+  padding: 30px 20px;
+}
+h1 {
+  font-size: 42px;
+  letter-spacing: 6px;
+  margin-bottom: 5px;
+}
+.subtitle {
+  letter-spacing: 4px;
+  font-size: 13px;
+}
+.card {
+  border: 4px double #b99a58;
+  border-radius: 12px;
+  width: 210px;
+  min-height: 290px;
+  margin: 30px auto;
+  padding: 15px;
+  background: #202019;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+.symbol {
+  font-size: 80px;
+}
+button {
+  background: #c4a66b;
+  color: #151510;
+  border: none;
+  border-radius: 8px;
+  padding: 16px 40px;
+  font-size: 18px;
+  cursor: pointer;
+}
+#result {
+  max-width: 420px;
+  margin: 25px auto;
+  line-height: 1.9;
+}
+footer {
+  margin-top: 40px;
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+
+<h1>Erimasa</h1>
+<div class="subtitle">TAROT ORACLE</div>
+<p>今日のあなたへのメッセージ</p>
+
+<div class="card">
+  <div id="number">✦</div>
+  <div class="symbol" id="symbol">✧</div>
+  <div id="name">DESTINY</div>
+  <div id="position">ERIMASA</div>
+</div>
+
+<button onclick="drawCard()" id="button">
+カードを引く
+</button>
+
+<div id="result">
+心を落ち着かせて、カードを引いてください。
+</div>
+
+<footer>
+Erimasa — Coin Jewelry<br>
+占いは娯楽としてお楽しみください。
+</footer>
+
+<script>
+const cards = [
+["0","THE FOOL","愚者","✧",
+"新しい可能性を信じて一歩踏み出しましょう。",
+"焦らず準備を整えましょう。"],
+
+["I","THE MAGICIAN","魔術師","✦",
+"あなたの才能が新しい価値を生み出します。",
+"計画をもう一度見直しましょう。"],
+
+["II","THE HIGH PRIESTESS","女教皇","☽",
+"自分の直感を大切にしましょう。",
+"思い込みに注意しましょう。"],
+
+["III","THE EMPRESS","女帝","❀",
+"豊かさと実りを感じられる日です。",
+"自分自身をいたわりましょう。"],
+
+["IV","THE EMPEROR","皇帝","♔",
+"自信を持って行動しましょう。",
+"柔軟な考え方を意識しましょう。"],
+
+["VI","THE LOVERS","恋人","♡",
+"大切な人との絆を深めましょう。",
+"自分の本当の気持ちを確認しましょう。"],
+
+["IX","THE HERMIT","隠者","✵",
+"静かな時間が答えを導きます。",
+"一人で抱え込まないようにしましょう。"],
+
+["X","WHEEL OF FORTUNE","運命の輪","☸",
+"新しい流れが訪れるかもしれません。",
+"無理に流れを変えず時を待ちましょう。"],
+
+["XI","JUSTICE","正義","⚖",
+"公平で冷静な判断を心掛けましょう。",
+"偏った判断に注意しましょう。"],
+
+["XIV","TEMPERANCE","節制","♧",
+"調和とバランスを大切にしましょう。",
+"生活のバランスを整えましょう。"],
+
+["XV","THE DEVIL","悪魔","♠",
+"自分の欲望や執着を見つめましょう。",
+"不要な執着から離れる機会です。"],
+
+["XVII","THE STAR","星","☆",
+"希望を持ち続けましょう。",
+"小さな目標から始めましょう。"],
+
+["XVIII","THE MOON","月","☾",
+"心の奥にある気持ちを見つめましょう。",
+"不安が少しずつ晴れていくでしょう。"],
+
+["XIX","THE SUN","太陽","☀",
+"明るい気持ちが幸運を呼び込みます。",
+"無理をせず自分のペースを守りましょう。"],
+
+["XXI","THE WORLD","世界","◎",
+"積み重ねてきた努力が実を結ぶ時です。",
+"最後まで丁寧に取り組みましょう。"]
+];
+
+function drawCard() {
+  const c = cards[Math.floor(Math.random()*cards.length)];
+  const reverse = Math.random() < 0.5;
+  document.getElementById("number").textContent = c[0];
+  document.getElementById("name").textContent = c[1];
+  document.getElementById("symbol").textContent = c[3];
+  document.getElementById("symbol").style.transform =
+    reverse ? "rotate(180deg)" : "rotate(0deg)";
+  document.getElementById("position").textContent =
+    reverse ? "逆位置" : "正位置";
+  document.getElementById("result").textContent =
+    c[2] + " — " + (reverse ? c[5] : c[4]);
+  document.getElementById("button").textContent =
+    "もう一度占う";
+}
+</script>
+
+</body>
+</html>
